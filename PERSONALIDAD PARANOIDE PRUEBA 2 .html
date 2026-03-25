@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura de la Personalidad Paranoide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Flip Card CSS */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 350px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card:hover .flip-card-inner, .flip-card.active .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .flip-card-front {
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .flip-card-back {
+            background-color: #1e293b;
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: left;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="font-serif font-bold text-xl text-slate-800">Trastornos de <span class="text-blue-600">Personalidad</span></div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#intro" class="text-sm font-medium hover:text-blue-600 transition">Visión Crítica</a>
+                    <a href="#autores" class="text-sm font-medium hover:text-blue-600 transition">Autores</a>
+                    <a href="#mecanismos" class="text-sm font-medium hover:text-blue-600 transition">Mecanismos</a>
+                    <a href="#desarrollo" class="text-sm font-medium hover:text-blue-600 transition">Desarrollo</a>
+                    <a href="#conclusion" class="text-sm font-medium hover:text-blue-600 transition">Conclusión</a>
+                    <a href="#caso" class="text-sm font-bold text-blue-600 hover:text-blue-800 transition border-b-2 border-blue-600">Caso Clínico</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80" alt="Mente abstracta" class="w-full h-full object-cover">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="text-blue-400 font-semibold tracking-wider uppercase text-sm">6to Semestre - PSICOPATOLOGÍA</span>
+            <h1 class="text-4xl md:text-6xl font-bold mt-4 mb-6 leading-tight">La Personalidad Paranoide</h1>
+            <p class="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto font-light">
+                No es una "enfermedad de la confianza", es una <strong class="text-white">patología de la certeza</strong>.
+            </p>
+
+            <div class="mt-8 text-slate-300 text-sm md:text-base font-medium">
+                <p class="uppercase tracking-widest text-blue-500 mb-2 font-bold text-xs">Expositores:</p>
+                <p>García Conzuelo María José</p>
+                <p>Herrera Avalos Raymundo Adalid</p>
+                <p>Martínez Téllez Yexalen</p>
+            </div>
+
+            <a href="#intro" class="inline-block mt-10 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                Iniciar Exposición <i class="fas fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. Visión Crítica -->
+    <section id="intro" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-serif font-bold mb-6 text-slate-900">1. La Paranoia como "Éxito" Defensivo</h2>
+            <div class="w-20 h-1 bg-blue-600 mb-8"></div>
+            <p class="text-lg text-slate-600 mb-4 leading-relaxed">
+                La personalidad paranoide no es un "error" de la mente, es una <span class="font-bold text-slate-800">solución extrema</span> que el sujeto encontró para no desmoronarse. El paranoide no sufre por falta de lógica, sino por un <em>exceso de ella</em>.
+            </p>
+            <p class="text-lg text-slate-600 leading-relaxed border-l-4 border-blue-600 pl-4 italic">
+                "Mientras el neurótico duda y el psicótico delira sin orden, el paranoide construye un sistema de interpretación del mundo que es perfecto, cerrado y donde nada queda al azar."
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. Autores Clave (Flip Cards) -->
+    <section id="autores" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-serif font-bold text-slate-900">2. Los Cuatro Pilares Teóricos</h2>
+                <p class="mt-4 text-slate-600">Pasa el ratón (o toca) sobre las tarjetas para ver el aporte de cada autor.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Freud -->
+                <div class="flip-card" onclick="this.classList.toggle('active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-project-diagram text-5xl text-blue-600 mb-4"></i>
+                            <h3 class="text-2xl font-serif font-bold mb-2">Sigmund Freud</h3>
+                            <p class="text-slate-500 font-medium">El Mecanismo Base</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold mb-2 text-blue-300">La Proyección</h4>
+                            <p class="text-sm">El sujeto "limpia" su interior expulsando lo intolerable (odio, envidia, deseos reprimidos) hacia el otro.</p>
+                            <div class="mt-4 p-3 bg-slate-800 rounded-lg border border-slate-700 w-full text-xs">
+                                <em>"Lo que yo siento y no acepto, lo veo en ti."</em>
+                            </div>
+                            <button onclick="openAuthorModal('freud', event)" class="mt-5 px-4 py-2 bg-blue-500 hover:bg-blue-400 text-white text-xs font-bold rounded-full transition w-full shadow-lg flex items-center justify-center gap-2"><i class="fas fa-book-open"></i> Profundizar Teoría</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Klein -->
+                <div class="flip-card" onclick="this.classList.toggle('active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-yin-yang text-5xl text-purple-600 mb-4"></i>
+                            <h3 class="text-2xl font-serif font-bold mb-2">Melanie Klein</h3>
+                            <p class="text-slate-500 font-medium">El Mundo Dividido</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold mb-2 text-purple-300">Posición Parano-Esquizoide</h4>
+                            <p class="text-sm">Fijación en una etapa temprana. El mundo no tiene matices: se divide rígidamente en "buenos absolutos" y "malos persecutorios".</p>
+                            <div class="mt-4 p-3 bg-slate-800 rounded-lg border border-slate-700 w-full text-xs">
+                                <em>"O estás conmigo al 100%, o eres mi enemigo mortal."</em>
+                            </div>
+                            <button onclick="openAuthorModal('klein', event)" class="mt-5 px-4 py-2 bg-purple-500 hover:bg-purple-400 text-white text-xs font-bold rounded-full transition w-full shadow-lg flex items-center justify-center gap-2"><i class="fas fa-book-open"></i> Profundizar Teoría</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lacan -->
+                <div class="flip-card" onclick="this.classList.toggle('active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-chess-knight text-5xl text-red-600 mb-4"></i>
+                            <h3 class="text-2xl font-serif font-bold mb-2">Jacques Lacan</h3>
+                            <p class="text-slate-500 font-medium">La Trampa del Espejo</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold mb-2 text-red-300">El Yo como Alienación</h4>
+                            <p class="text-sm">El Yo es una armadura imaginaria construida en el espejo. El "Otro" siempre es un rival. El paranoide teme ser invadido o devorado por este Otro.</p>
+                            <div class="mt-4 p-3 bg-slate-800 rounded-lg border border-slate-700 w-full text-xs">
+                                <em>"La existencia del Otro amenaza la mía. O soy yo, o eres tú."</em>
+                            </div>
+                            <button onclick="openAuthorModal('lacan', event)" class="mt-5 px-4 py-2 bg-red-500 hover:bg-red-400 text-white text-xs font-bold rounded-full transition w-full shadow-lg flex items-center justify-center gap-2"><i class="fas fa-book-open"></i> Profundizar Teoría</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McWilliams -->
+                <div class="flip-card" onclick="this.classList.toggle('active')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-shield-alt text-5xl text-emerald-600 mb-4"></i>
+                            <h3 class="text-2xl font-serif font-bold mb-2">Nancy McWilliams</h3>
+                            <p class="text-slate-500 font-medium">Poder y Dignidad</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4 class="text-xl font-bold mb-2 text-emerald-300">Miedo a la Humillación</h4>
+                            <p class="text-sm">La paranoia es una defensa contra el sentimiento interno de ser pequeño, defectuoso e insignificante frente a un mundo abrumador.</p>
+                            <div class="mt-4 p-3 bg-slate-800 rounded-lg border border-slate-700 w-full text-xs">
+                                <em>"El ataque es la mejor defensa contra la vergüenza."</em>
+                            </div>
+                            <button onclick="openAuthorModal('mcwilliams', event)" class="mt-5 px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold rounded-full transition w-full shadow-lg flex items-center justify-center gap-2"><i class="fas fa-book-open"></i> Profundizar Teoría</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mecanismos de Defensa -->
+    <section id="mecanismos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center md:text-left">
+                <h2 class="text-3xl font-serif font-bold text-slate-900 mb-4">3. Funcionamiento Yoico y Defensas por Autor</h2>
+                <p class="text-lg text-slate-600 max-w-3xl">El Yo del paranoide funciona bajo una premisa: <strong>"Si yo no te vigilo, tú me destruyes"</strong>. Cada autor explica cómo este Yo utiliza defensas específicas para sobrevivir.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Freud: Proyección -->
+                <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm hover:shadow-xl transition relative overflow-hidden flex flex-col h-full">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">S. Freud: Proyección y Formación Reactiva</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">El Yo no puede tolerar impulsos internos (como la homosexualidad latente, envidia o amor rechazado), por lo que transforma el afecto y lo expulsa hacia el exterior.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-6 grow">
+                        <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">Ejemplo Sintetizado:</span>
+                        <p class="text-sm text-slate-700 italic">"Yo no lo amo/envidio a él (inaceptable). Yo lo odio (formación reactiva). Pero como odiar es malo, entonces: <strong class="text-blue-700">No soy yo quien lo odia, es ÉL quien me odia y me persigue (proyección).</strong>"</p>
+                    </div>
+                    <button onclick="openDefenseModal('freud_defensa')" class="w-full px-4 py-3 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 mt-auto">
+                        <i class="fas fa-plus-circle"></i> Profundizar Mecanismo
+                    </button>
+                </div>
+
+                <!-- Klein: Identificación Proyectiva -->
+                <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm hover:shadow-xl transition relative overflow-hidden flex flex-col h-full">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-magnet"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">M. Klein: Escisión e Identificación Proyectiva</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">El Yo primitivo "escinde" (divide) el mundo para proteger lo bueno de lo malo. Luego, introduce sus propias partes destructivas en el otro, necesitando controlarlo.</p>
+                    <div class="bg-purple-50 p-4 rounded-lg mb-6 grow">
+                        <span class="text-xs font-bold text-purple-600 uppercase tracking-wider block mb-1">Ejemplo Sintetizado:</span>
+                        <p class="text-sm text-slate-700 italic">Un paciente sospecha que su terapeuta lo menosprecia. Se comporta de forma tan hostil, exigente y agresiva que, eventualmente, el terapeuta se irrita. El paciente concluye: <strong class="text-purple-700">"¡Lo sabía, usted me odia!"</strong> (obligó al otro a actuar la agresión proyectada).</p>
+                    </div>
+                    <button onclick="openDefenseModal('klein_defensa')" class="w-full px-4 py-3 bg-slate-900 hover:bg-purple-600 text-white font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 mt-auto">
+                        <i class="fas fa-plus-circle"></i> Profundizar Mecanismo
+                    </button>
+                </div>
+
+                <!-- Lacan: Certeza Imaginaria -->
+                <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm hover:shadow-xl transition relative overflow-hidden flex flex-col h-full">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-chess-rook"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">J. Lacan: La Fortaleza y la Certeza</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">Para Lacan, el Yo no "usa" defensas, el Yo <em>es</em> la defensa. Es una armadura rígida. La defensa fundamental de la paranoia es la "Certeza" ante el agujero del saber.</p>
+                    <div class="bg-red-50 p-4 rounded-lg mb-6 grow">
+                        <span class="text-xs font-bold text-red-600 uppercase tracking-wider block mb-1">Ejemplo Sintetizado:</span>
+                        <p class="text-sm text-slate-700 italic">Mientras un neurótico recibe un correo corto del jefe y duda ("¿Estará enojado? ¿Estará ocupado?"), el paranoide tiene <strong class="text-red-700">Certeza absoluta</strong>: "Este correo de dos palabras es la prueba irrefutable de que mañana me despiden". No hay duda, hay un saber pleno.</p>
+                    </div>
+                    <button onclick="openDefenseModal('lacan_defensa')" class="w-full px-4 py-3 bg-slate-900 hover:bg-red-600 text-white font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 mt-auto">
+                        <i class="fas fa-plus-circle"></i> Profundizar Mecanismo
+                    </button>
+                </div>
+
+                <!-- McWilliams: Formación Reactiva y Megalomanía -->
+                <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm hover:shadow-xl transition relative overflow-hidden flex flex-col h-full">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">N. McWilliams: Megalomanía vs Vergüenza</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">El Yo utiliza la grandiosidad y la indignación justa (formación reactiva) como escudos impenetrables contra un terror profundo a ser humillado o descubierto como "defectuoso".</p>
+                    <div class="bg-emerald-50 p-4 rounded-lg mb-6 grow">
+                        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">Ejemplo Sintetizado:</span>
+                        <p class="text-sm text-slate-700 italic">Al cometer un error mínimo en el trabajo, en lugar de sentir vergüenza (que es intolerable), el sujeto reacciona con superioridad moral: <strong class="text-emerald-700">"Ustedes son unos incompetentes que solo buscan mis errores para intentar rebajar mi nivel intelectual"</strong>.</p>
+                    </div>
+                    <button onclick="openDefenseModal('mcwilliams_defensa')" class="w-full px-4 py-3 bg-slate-900 hover:bg-emerald-600 text-white font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 mt-auto">
+                        <i class="fas fa-plus-circle"></i> Profundizar Mecanismo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Desarrollo (Línea de tiempo) -->
+    <section id="desarrollo" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-serif font-bold mb-12 text-center">4. Origen en el Desarrollo (Etapas Psicosexuales)</h2>
+            
+            <div class="relative border-l-4 border-slate-700 ml-3 md:ml-6 space-y-12">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute w-8 h-8 bg-blue-600 rounded-full -left-[18px] top-1 border-4 border-slate-900 flex items-center justify-center"></div>
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-blue-400">Posición Parano-Esquizoide</h3>
+                            <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1 rounded-full mt-2 md:mt-0 w-fit">Edad: 0 a 6 meses</span>
+                        </div>
+                        <h4 class="font-semibold text-slate-300 mb-2"><i class="fas fa-baby mr-2"></i>El Conflicto de la Confianza Básica</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            El bebé no distingue entre él y el mundo. Si el cuidador principal es percibido como inconsistente, frío o persecutorio, el bebé divide el objeto en un "Pecho Bueno" y un "Pecho Malo" para proteger lo bueno.
+                        </p>
+                        <div class="border-l-2 border-blue-500 pl-4">
+                            <strong class="text-white text-sm">Fijación Adulta:</strong>
+                            <p class="text-slate-400 text-sm italic">El paranoide sigue usando esta división. No tolera la ambivalencia; no hay grises.</p>
+                        </div>
+                        <button onclick="openDevelopmentModal('klein_desarrollo')" class="mt-6 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 w-full md:w-auto">
+                            <i class="fas fa-search-plus"></i> Profundizar Etapa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute w-8 h-8 bg-purple-600 rounded-full -left-[18px] top-1 border-4 border-slate-900 flex items-center justify-center"></div>
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-purple-400">Etapa Anal (El Control)</h3>
+                            <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1 rounded-full mt-2 md:mt-0 w-fit">Edad: 18 meses a 3 años</span>
+                        </div>
+                        <h4 class="font-semibold text-slate-300 mb-2"><i class="fas fa-hand-paper mr-2"></i>El Conflicto de la Autonomía</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            El niño aprende a decir "No" y a controlar su cuerpo. El origen traumático se da con <strong>crianzas intrusivas o humillantes</strong>. El niño siente que su mente y fronteras físicas son "traspasadas" por el adulto.
+                        </p>
+                        <div class="border-l-2 border-purple-500 pl-4">
+                            <strong class="text-white text-sm">Fijación Adulta:</strong>
+                            <p class="text-slate-400 text-sm italic">Obsesión con la autonomía. Cualquier influencia externa (un consejo, un regalo) es vista como un intento de control o "penetración" mental.</p>
+                        </div>
+                        <button onclick="openDevelopmentModal('anal_desarrollo')" class="mt-6 px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 w-full md:w-auto">
+                            <i class="fas fa-search-plus"></i> Profundizar Etapa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 (Lacan) -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute w-8 h-8 bg-red-600 rounded-full -left-[18px] top-1 border-4 border-slate-900 flex items-center justify-center"></div>
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-red-400">Estadio del Espejo (Lacan)</h3>
+                            <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1 rounded-full mt-2 md:mt-0 w-fit">Edad: 6 a 18 meses</span>
+                        </div>
+                        <h4 class="font-semibold text-slate-300 mb-2"><i class="fas fa-user-circle mr-2"></i>La Lucha en el Plano Imaginario</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            El niño se identifica con una imagen externa para formar su Yo. Para el paranoide, como el Yo es una imagen externa, el "Otro" es estructuralmente un rival.
+                        </p>
+                        <div class="border-l-2 border-red-500 pl-4">
+                            <strong class="text-white text-sm">El Síntoma de la Certeza:</strong>
+                            <p class="text-slate-400 text-sm italic">El paranoide no duda. Mientras el neurótico se pregunta "¿qué querrá decir?", el paranoide <strong>sabe</strong>. El lenguaje no comunica, ataca.</p>
+                        </div>
+                        <button onclick="openDevelopmentModal('lacan_desarrollo')" class="mt-6 px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 w-full md:w-auto">
+                            <i class="fas fa-search-plus"></i> Profundizar Etapa
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Síntomas -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-serif font-bold text-slate-900 mb-12 text-center">5. Síntomas Clínicos Identificados</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Hipervigilancia -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center group hover:-translate-y-2 transition duration-300 flex flex-col h-full border border-slate-100">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition shrink-0">
+                        <i class="fas fa-eye text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Hipervigilancia</h3>
+                    <p class="text-sm text-slate-600 mb-6 grow">El Yo es un radar encendido 24/7. Escanea constantemente el ambiente buscando señales minúsculas que confirmen sus sospechas.</p>
+                    <button onclick="openSymptomModal('hipervigilancia')" class="w-full px-4 py-2 bg-slate-100 hover:bg-blue-100 text-blue-700 text-sm font-bold rounded-xl transition flex items-center justify-center gap-2 mt-auto">
+                        <i class="fas fa-search-plus"></i> Profundizar Síntoma
+                    </button>
+                </div>
+                
+                <!-- Megalomanía -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center group hover:-translate-y-2 transition duration-300 flex flex-col h-full border border-slate-100">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-600 group-hover:text-white transition shrink-0">
+                        <i class="fas fa-crown text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Megalomanía (Grandeza)</h3>
+                    <p class="text-sm text-slate-600 mb-6 grow">Es una compensación. <em>"Si el mundo entero invierte energía en conspirar contra mí, debe ser porque soy alguien muy importante o peligroso"</em>.</p>
+                    <button onclick="openSymptomModal('megalomania')" class="w-full px-4 py-2 bg-slate-100 hover:bg-purple-100 text-purple-700 text-sm font-bold rounded-xl transition flex items-center justify-center gap-2 mt-auto">
+                        <i class="fas fa-search-plus"></i> Profundizar Síntoma
+                    </button>
+                </div>
+
+                <!-- Rigidez Afectiva -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center group hover:-translate-y-2 transition duration-300 flex flex-col h-full border border-slate-100">
+                    <div class="w-16 h-16 bg-slate-200 text-slate-700 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-slate-700 group-hover:text-white transition shrink-0">
+                        <i class="fas fa-icicles text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Rigidez Afectiva</h3>
+                    <p class="text-sm text-slate-600 mb-6 grow">Incapacidad para el humor. El humor requiere relajar las defensas para sorprenderse, y para el paranoide, bajar la guardia significa la muerte emocional.</p>
+                    <button onclick="openSymptomModal('rigidez')" class="w-full px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold rounded-xl transition flex items-center justify-center gap-2 mt-auto">
+                        <i class="fas fa-search-plus"></i> Profundizar Síntoma
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Conclusión Crítica -->
+    <section id="conclusion" class="py-24 bg-slate-900 text-white relative">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1920&q=80" alt="Fondo oscuro" class="w-full h-full object-cover">
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <i class="fas fa-quote-left text-4xl text-blue-500 mb-6 opacity-50"></i>
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 leading-tight">
+                El prisionero de su propia lógica
+            </h2>
+            <div class="space-y-6 text-lg md:text-xl text-slate-300 font-light leading-relaxed">
+                <p>
+                    Desde una visión psicoanalítica crítica, el paranoide es el sujeto que ha renunciado a la alteridad. Para él, el 'Otro' no existe como alguien diferente, sino como un espejo que solo refleja sus propios fantasmas.
+                </p>
+                <p>
+                    La tragedia de esta estructura no es que vea enemigos donde no los hay, sino que, en su intento por defender su autonomía a toda costa, termina convirtiéndose en el esclavo de su propio sistema lógico. Él mismo construyó la celda, puso los candados y vigila desde afuera para que nadie lo libere.
+                </p>
+            </div>
+            
+            <div class="mt-12 p-8 border-t border-b border-slate-700 bg-slate-800/50 backdrop-blur-sm rounded-2xl">
+                <p class="text-2xl md:text-3xl font-serif text-white italic">
+                    "El paranoide es aquel que prefiere tener la razón en un mundo hostil, que vivir en la incertidumbre de un mundo amable."
+                </p>
+            </div>
+            
+            <a href="#caso" class="inline-block mt-12 bg-white text-slate-900 hover:bg-blue-50 font-bold py-4 px-8 rounded-full transition shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] transform hover:-translate-y-1">
+                Ver Caso Clínico Integrador <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 7. Caso Clínico Integrador -->
+    <section id="caso" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">Integración Práctica</span>
+                <h2 class="text-3xl font-serif font-bold text-slate-900 mt-2">Caso Clínico: "El Complot en la Oficina"</h2>
+                <p class="text-lg text-slate-600 mt-4 max-w-2xl mx-auto">Identificación de todos los conceptos teóricos revisados en la exposición aplicados a un paciente real simulado.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Historia del Caso (Izquierda) -->
+                <div class="lg:w-1/2 bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-serif font-bold text-slate-800 mb-6 border-b pb-3"><i class="fas fa-file-medical text-blue-600 mr-2"></i>Historia de Arturo (45 años)</h3>
+                    
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <p>
+                            <strong class="text-slate-900">Motivo de consulta:</strong> Arturo asiste a terapia obligado por su esposa, quien afirma que él está a punto de perder su empleo. Arturo se sienta rígido, no ríe con el comentario "rompehielo" del terapeuta y mira fijamente los apuntes del profesional.
+                        </p>
+                        <p>
+                            <strong class="text-slate-900">Contexto Laboral:</strong> Arturo es contador. Asegura tener pruebas innegables de que hay un complot de sus colegas para que lo despidan. La "prueba" ocurrió el martes, cuando su colega Roberto le envió un mensaje corto: <em>"Hablamos mañana de tus cifras"</em>. Para Arturo, ese mensaje no admite ninguna duda; es la confirmación absoluta de que Roberto está manipulando los reportes para culparlo de un fraude.
+                        </p>
+                        <p>
+                            <strong class="text-slate-900">La Reacción:</strong> A partir de ese mensaje, Arturo comenzó a revisar minuciosamente la hora a la que entraba y salía Roberto. Para anticiparse al supuesto "ataque", Arturo empezó a tratar a Roberto con hostilidad, acorralándolo con exigencias irrazonables y comentarios sarcásticos sobre su "falta de ética".
+                        </p>
+                        <p>
+                            La tensión subió tanto que Roberto, normalmente tranquilo, explotó y le gritó a Arturo en medio del pasillo. Arturo sonrió internamente y le dijo a su esposa al llegar a casa: <em>"¿Ves? Tenía razón. Es un violento y un desquiciado que me odia".</em>
+                        </p>
+                        <p>
+                            <strong class="text-slate-900">Antecedentes de Desarrollo:</strong> El padre de Arturo era un militar sumamente autoritario. En su infancia, si Arturo cometía un error o se ensuciaba, el padre lo obligaba a limpiar frente a todos mientras lo insultaba, invadiendo constantemente su privacidad y humillándolo públicamente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Análisis Clínico (Derecha) -->
+                <div class="lg:w-1/2 space-y-6">
+                    <!-- Síntomas -->
+                    <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-xl shadow-sm">
+                        <h4 class="font-bold text-blue-800 text-lg mb-3"><i class="fas fa-stethoscope mr-2"></i>1. Síntomas Evidentes</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                            <li><strong>Hipervigilancia:</strong> Monitorear obsesivamente los horarios de Roberto en busca de pruebas.</li>
+                            <li><strong>Rigidez Afectiva:</strong> Postura tensa en sesión y total incapacidad para el humor ante el terapeuta.</li>
+                            <li><strong>Megalomanía:</strong> Asumir que toda una oficina dedica sus recursos a armar un fraude solo para afectarlo a él.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Defensas por Autor -->
+                    <div class="bg-purple-50 border-l-4 border-purple-600 p-6 rounded-r-xl shadow-sm">
+                        <h4 class="font-bold text-purple-800 text-lg mb-3"><i class="fas fa-shield-alt mr-2"></i>2. Mecanismos de Defensa</h4>
+                        <ul class="list-disc pl-5 space-y-3 text-sm text-slate-700">
+                            <li><strong>Freud (Proyección):</strong> En el fondo, Arturo envidia la tranquilidad de Roberto. Su Yo lo reprime y proyecta: <em>"No soy yo el hostil, él me quiere destruir a mí".</em></li>
+                            <li><strong>Klein (Identificación Proyectiva):</strong> Arturo empuja y provoca a Roberto hasta que este le grita en el pasillo. Arturo logra que el otro actúe el enojo que lleva dentro y así "confirma" su teoría.</li>
+                            <li><strong>Lacan (Certeza Imaginaria):</strong> Ante un mensaje ambiguo ("Hablamos de tus cifras"), Arturo no pregunta "¿A qué te refieres?". Tiene <strong>certeza absoluta</strong> de la intención malvada del Otro.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Desarrollo -->
+                    <div class="bg-emerald-50 border-l-4 border-emerald-600 p-6 rounded-r-xl shadow-sm">
+                        <h4 class="font-bold text-emerald-800 text-lg mb-3"><i class="fas fa-seedling mr-2"></i>3. Origen en el Desarrollo</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                            <li><strong>Fijación Anal y Control:</strong> El padre humillante le enseñó a Arturo que ceder el control o cometer un error significa ser pisoteado moralmente. Su paranoia es su forma de asegurar que "nadie volverá a tomarme por sorpresa ni a humillarme" (Teoría de McWilliams).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Autores -->
+    <div id="authorModal" class="fixed inset-0 z- flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm" onclick="closeAuthorModal()"></div>
+        <div class="bg-white rounded-2xl shadow-2xl z-10 w-11/12 max-w-3xl max-h-[85vh] overflow-y-auto transform scale-95 transition-transform duration-300" id="authorModalContent">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-6 py-4 flex justify-between items-center z-20">
+                <div class="flex items-center gap-3">
+                    <div id="modalIcon" class="w-10 h-10 rounded-full flex items-center justify-center text-lg"></div>
+                    <h3 id="modalTitle" class="text-2xl font-serif font-bold text-slate-900"></h3>
+                </div>
+                <button onclick="closeAuthorModal()" class="text-slate-400 hover:text-red-500 transition bg-slate-100 hover:bg-red-50 w-8 h-8 rounded-full flex items-center justify-center">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div id="modalBody" class="p-6 md:p-8 text-slate-700 space-y-5 text-base md:text-lg leading-relaxed">
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 text-slate-500 py-6 text-center text-sm">
+        <p>Material de apoyo elaborado para exposición universitaria - 6to Semestre Psicología</p>
+    </footer>
+
+    <script>
+        // Datos de profundización de los autores
+        const authorData = {
+            freud: {
+                title: "Sigmund Freud y el Caso Schreber",
+                icon: "fa-project-diagram",
+                color: "text-blue-600",
+                bg: "bg-blue-100",
+                content: `
+                    <p>La formulación psicoanalítica clásica de Freud sobre la paranoia se consolidó en su célebre análisis del <strong>Caso del Presidente Schreber (1911)</strong>.</p>
+                    <p>Para Freud, el núcleo del delirio paranoico funciona como una defensa extrema contra impulsos internos inaceptables (históricamente, Freud apuntó a impulsos homosexuales inconscientes, aunque hoy se amplía a cualquier deseo o pulsión que el Yo rechace vehementemente).</p>
+                    <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-blue-500 my-4">
+                        <h4 class="font-bold text-slate-900 mb-2">La transformación gramatical del inconsciente:</h4>
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li><strong>El impulso inaceptable:</strong> <em>"Yo lo amo"</em> (El Yo entra en pánico).</li>
+                            <li><strong>Formación reactiva:</strong> <em>"Yo no lo amo, yo lo odio"</em>.</li>
+                            <li><strong>La Proyección (el salto paranoico):</strong> <em>"No soy yo quien lo odia, es ÉL quien me odia a mí"</em>.</li>
+                            <li><strong>La Racionalización:</strong> <em>"Por lo tanto, si él me odia, tiene sentido que me persiga"</em>.</li>
+                        </ol>
+                    </div>
+                    <p>De esta manera, la percepción interna que era insoportable es reprimida y retorna desde el exterior transformada en una amenaza que justifica la hostilidad del propio paciente.</p>
+                `
+            },
+            klein: {
+                title: "Melanie Klein y el Mundo Escindido",
+                icon: "fa-yin-yang",
+                color: "text-purple-600",
+                bg: "bg-purple-100",
+                content: `
+                    <p>Melanie Klein sitúa el núcleo de la personalidad paranoide en las etapas más arcaicas del desarrollo: la <strong>Posición Parano-Esquizoide (0 a 6 meses de vida)</strong>.</p>
+                    <p>En esta etapa, el Yo inmaduro del bebé no puede procesar la ambivalencia (la idea de que una misma persona puede amarlo y frustrarlo al mismo tiempo). Para proteger al "Objeto Bueno" (la madre que alimenta y da placer) de la agresividad innata del bebé, la mente utiliza un mecanismo primitivo llamado <strong>Escisión (Splitting)</strong>.</p>
+                    <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-purple-500 my-4">
+                        <p class="font-semibold text-slate-900 mb-2">La Identificación Proyectiva:</p>
+                        <p>El adulto paranoide ha quedado fijado en esta etapa. No solo escinde el mundo ("tú eres pura bondad" o "tú eres pura maldad"), sino que utiliza la identificación proyectiva. Expulsa sus propias partes "malas" y destructivas introduciéndolas imaginariamente en la otra persona, y luego siente la necesidad de <em>controlar</em> a esa persona porque siente que ahora porta su propia agresividad.</p>
+                    </div>
+                    <p>Para la visión kleiniana, la curación (pasar a la "Posición Depresiva") implicaría que el paciente pueda hacer el duelo y aceptar que los objetos, incluyéndose a él mismo, están llenos de matices grises.</p>
+                `
+            },
+            lacan: {
+                title: "Jacques Lacan: El Yo como Paranoia",
+                icon: "fa-chess-knight",
+                color: "text-red-600",
+                bg: "bg-red-100",
+                content: `
+                    <p>Lacan revoluciona la psicopatología al afirmar que <strong>el Yo (<em>Moi</em>) es, en su propia estructura, paranoico</strong>.</p>
+                    <p>Según su teoría del <strong>Estadio del Espejo</strong>, el ser humano nace prematuro y fragmentado. Construye su identidad al verse reflejado en una imagen externa (el espejo o la mirada de la madre). Esto significa que el Yo se funda sobre una alienación: "Yo soy eso que está allá afuera".</p>
+                    <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-red-500 my-4">
+                        <h4 class="font-bold text-slate-900 mb-2">La Rivalidad Imaginaria y la Certeza:</h4>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Rivalidad:</strong> Como la identidad es externa, el "Otro" (un semejante) siempre es percibido como un intruso que puede robar esa identidad. La relación imaginaria es siempre: <em>"O tú o yo"</em>.</li>
+                            <li><strong>Certeza Psicótica:</strong> En la paranoia propiamente dicha (como psicosis), el sujeto carece de la "Ley Simbólica" que regule esta tensión. Por tanto, el Otro no tiene secretos ni faltas; el Otro goza observándolo y atacándolo. El paranoide no tiene dudas ni ambigüedades; él <em>sabe</em> con total certeza qué significa cada gesto del Otro.</li>
+                        </ul>
+                    </div>
+                    <p>Para Lacan, el delirio paranoico no es una ruptura total del sentido, sino un intento desesperado del sujeto por darle un orden absoluto y cerrado a un mundo donde la mediación simbólica ha fallado.</p>
+                `
+            },
+            mcwilliams: {
+                title: "Nancy McWilliams: Vergüenza y Poder",
+                icon: "fa-shield-alt",
+                color: "text-emerald-600",
+                bg: "bg-emerald-100",
+                content: `
+                    <p>Nancy McWilliams aporta una brillante visión desde el psicoanálisis relacional y contemporáneo. Para ella, detrás de la fachada iracunda y vigilante del paranoide, se esconde un terror paralizante a la <strong>humillación y la vergüenza</strong>.</p>
+                    <p>Clínicamente, la dinámica principal gira en torno al eje <em>Poder/Impotencia</em>. La persona con estructura paranoide creció habitualmente en un ambiente familiar caracterizado por críticas sádicas, intrusión asfixiante o humillación continua por parte de los cuidadores.</p>
+                    <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-emerald-500 my-4">
+                        <p class="font-semibold text-slate-900 mb-2">El escudo de la Megalomanía:</p>
+                        <p>Para evitar volver a sentirse tan minúsculo y aplastado emocionalmente, el sujeto desarrolla el sentido de <strong>Grandeza</strong>. La lógica subyacente es: <em>"Si el gobierno, mis compañeros de trabajo o el universo entero gastan energía en conspirar contra mí, entonces no soy insignificante. Soy alguien profundamente poderoso y peligroso para ellos"</em>.</p>
+                    </div>
+                    <p>Para McWilliams, la terapia con estos pacientes no debe enfocarse en debatir su lógica (pues son invencibles argumentando), sino en empatizar genuinamente con el intenso miedo y el sentimiento de vulnerabilidad que subyace a sus sospechas.</p>
+                `
+            }
+        };
+
+        // Nuevos datos profundos para los Mecanismos de Defensa Yoicos
+        const defenseData = {
+            freud_defensa: {
+                title: "Freud: La Alquimia del Yo (Proyección)",
+                icon: "fa-video",
+                color: "text-blue-600",
+                bg: "bg-blue-100",
+                content: `
+                    <p>En el funcionamiento yoico descrito por Freud, la paranoia no es un problema de percepción, sino de <strong>traducción afectiva</strong>. El Yo actúa como una barrera rígida que se niega a admitir ciertos montos de pulsión (libido o agresión).</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">Secuencia Defensiva del Yo:</h4>
+                    <ul class="list-disc pl-5 space-y-3 mt-3">
+                        <li><strong>Represión Fallida:</strong> El Yo intenta reprimir un deseo inaceptable, pero el deseo es demasiado fuerte y amenaza con irrumpir en la conciencia.</li>
+                        <li><strong>Formación Reactiva:</strong> Para defenderse, el Yo convierte el afecto en su extremo opuesto. El amor/deseo se convierte en odio repulsivo. La debilidad se convierte en agresividad.</li>
+                        <li><strong>Proyección:</strong> Como el odio hacia un semejante también genera culpa o conflicto en el Superyó, el Yo hace su jugada final: expulsa el sentimiento. "La percepción interna es sustituida por una percepción externa".</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-lg mt-4 border-l-4 border-blue-500">
+                        <p class="text-sm"><strong>En la clínica:</strong> La función de esta defensa es mantener la integridad del Yo. Al colocar la amenaza "fuera", el sujeto puede defenderse, huir o atacar. Si la amenaza se mantuviera "dentro", el Yo colapsaría por la angustia moral o la vergüenza.</p>
+                    </div>
+                `
+            },
+            klein_defensa: {
+                title: "Klein: El Yo Fragmentado y el Control",
+                icon: "fa-magnet",
+                color: "text-purple-600",
+                bg: "bg-purple-100",
+                content: `
+                    <p>Para Melanie Klein, el Yo paranoide está operando constantemente bajo la <strong>Angustia de Aniquilación</strong>. Para sobrevivir, utiliza defensas muy primitivas y violentas que alteran profundamente la realidad y los vínculos.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">Dinámica de las Defensas:</h4>
+                    <ul class="list-disc pl-5 space-y-3 mt-3">
+                        <li><strong>La Escisión (Splitting):</strong> El Yo no soporta la ambivalencia. Divide su propio Yo y a los objetos externos en partes idealizadas (totalmente buenas) y persecutorias (totalmente malas). Esto impide la integración de la personalidad.</li>
+                        <li><strong>La Identificación Proyectiva:</strong> Es mucho más compleja que la proyección freudiana. El sujeto se desprende de partes indeseadas de sí mismo y las "deposita" inconscientemente en otra persona. Pero a diferencia de Freud (donde el sujeto huye), el paranoide kleiniano <strong>necesita mantener un vínculo</strong> con esa persona para vigilar y controlar esas partes destructivas que ahora "viven" en el otro.</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-lg mt-4 border-l-4 border-purple-500">
+                        <p class="text-sm"><strong>En la clínica:</strong> Explica por qué el paranoide, en lugar de alejarse de sus "enemigos", se obsesiona con ellos, los provoca, los demanda y genera relaciones simbióticas altamente tóxicas. Está tratando de controlar sus propios demonios en cuerpos ajenos.</p>
+                    </div>
+                `
+            },
+            lacan_defensa: {
+                title: "Lacan: El Yo-Fortaleza y el 'Saber' Paranoico",
+                icon: "fa-chess-rook",
+                color: "text-red-600",
+                bg: "bg-red-100",
+                content: `
+                    <p>En el psicoanálisis lacaniano, el mecanismo no es algo que el Yo "utiliza"; <strong>el Yo (Moi) mismo es la defensa paranoica por excelencia</strong>. Es una formación imaginaria nacida de la alienación.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">La Lógica Defensiva:</h4>
+                    <ul class="list-disc pl-5 space-y-3 mt-3">
+                        <li><strong>La Fortaleza Sitiada:</strong> Lacan compara el Yo paranoide con un estadio fortificado. Su rigidez se debe a que cualquier "apertura" hacia el Otro (reconocer falta, debilidad o desconocimiento) es experimentada como un derrumbe de toda la estructura psíquica.</li>
+                        <li><strong>El Conocimiento Paranoico:</strong> Frente a lo enigmático del deseo del Otro ("¿Qué quiere el Otro de mí?"), que al neurótico le causa angustia y duda, el paranoide se defiende con el <strong>Delirio de Interpretación</strong>. Él sella el agujero de la duda con "Certeza". Todo signo tiene una significación inamovible dirigida hacia él.</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-lg mt-4 border-l-4 border-red-500">
+                        <p class="text-sm"><strong>En la clínica:</strong> No se trata de convencer al paciente paranoico de que "está equivocado". Su certeza es su salvavidas. Si se le quita su delirio interpretativo sin que haya un anclaje simbólico, el sujeto corre el riesgo de caer en una psicosis desorganizada (esquizofrenia) donde la fragmentación es total.</p>
+                    </div>
+                `
+            },
+            mcwilliams_defensa: {
+                title: "McWilliams: Polaridad Yoica y Negación",
+                icon: "fa-crown",
+                color: "text-emerald-600",
+                bg: "bg-emerald-100",
+                content: `
+                    <p>Nancy McWilliams describe un Yo paranoide que oscila constantemente entre dos polos extremos, utilizando las defensas para evitar caer en el abismo de la depresión o la aniquilación moral.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">El Eje de la Defensa:</h4>
+                    <ul class="list-disc pl-5 space-y-3 mt-3">
+                        <li><strong>Terror a la Vulnerabilidad:</strong> En su núcleo, el Yo se siente pequeño, impotente, humillado y despreciable. La defensa principal es la <strong>Negación</strong> de estos sentimientos.</li>
+                        <li><strong>Megalomanía / Grandiosidad Reversiva:</strong> Para negar esa inferioridad, el Yo desarrolla una fachada de poder e importancia suprema. El delirio de persecución es, paradójicamente, una defensa antidepresiva: <em>"Ser odiado e injustamente perseguido por entidades poderosas es infinitamente mejor que ser ignorado por insignificante"</em>.</li>
+                        <li><strong>Justicia Vindicativa:</strong> Utiliza la formación reactiva para transformar el sentimiento de ser "malo" (culpa temprana) en una actitud de hiper-moralidad, rectitud extrema y la compulsión por llevar a todos "a juicio" mentalmente o literalmente (paranoia querulante).</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-lg mt-4 border-l-4 border-emerald-500">
+                        <p class="text-sm"><strong>En la clínica:</strong> La hostilidad del paciente no es maldad, es puro pánico. Su agresividad es el mecanismo de un animal acorralado por el temor constante a que descubran que, en el fondo, siente que no vale nada.</p>
+                    </div>
+                `
+            }
+        };
+
+        // Nuevos datos profundos para el Origen en el Desarrollo
+        const developmentData = {
+            klein_desarrollo: {
+                title: "Falla en la Confianza Básica (M. Klein)",
+                icon: "fa-baby",
+                color: "text-blue-600",
+                bg: "bg-blue-100",
+                content: `
+                    <p>En los primeros meses de vida, el aparato psíquico del bebé es inmaduro y está expuesto a intensas ansiedades de aniquilación (el terror a desintegrarse o morir).</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">El Fracaso de la Integración:</h4>
+                    <ul class="list-disc pl-5 space-y-3 mt-3">
+                        <li><strong>La división necesaria:</strong> Para sobrevivir psicológicamente, el bebé divide el mundo. El pecho que alimenta es el "Objeto Ideal" y el pecho que frustra es el "Objeto Persecutorio".</li>
+                        <li><strong>La falla del cuidador:</strong> Si el ambiente es demasiado frustrante, hostil o carente de contención afectiva (la madre no logra "digerir" la angustia del bebé), el objeto persecutorio se vuelve gigante y aterrador en la mente del infante.</li>
+                        <li><strong>La Fijación:</strong> Normalmente, alrededor de los 6 meses (Posición Depresiva), el bebé une ambas partes y entiende que la madre buena y la madre mala son la misma persona. <em>El paranoide nunca logra dar este paso</em>. Queda aterrorizado permanentemente de que la parte "mala" destruya a la "buena".</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-lg mt-4 border-l-4 border-blue-500">
+                        <p class="text-sm"><strong>Resultado en la adultez:</strong> Incapacidad para el duelo y la ambivalencia. Las relaciones son simbióticas (fusión total) o destructivas (guerra total). No existe el concepto de "alguien que me quiere pero se equivocó".</p>
+                    </div>
+                `
+            },
+            anal_desarrollo: {
+                title: "La Etapa Anal y el Terror al Control",
+                icon: "fa-hand-paper",
+                color: "text-purple-600",
+                bg: "bg-purple-100",
+                content: `
+                    <p>La etapa anal (de los 1.5 a los 3 años) es el primer gran campo de batalla por la autonomía. Es la época del entrenamiento de esfínteres, donde el niño descubre que tiene el poder de retener o expulsar, de complacer o desafiar a la autoridad.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">El Trauma del Sometimiento:</h4>
+                    <ul class="list-disc pl-5 space-y-3 mt-3">
+                        <li><strong>Crianzas Intrusivas:</strong> El origen suele estar en padres sobrecontroladores, sádicos o perfeccionistas que utilizaron la humillación, la vergüenza o la fuerza desmedida para doblegar la voluntad del niño.</li>
+                        <li><strong>La violación de fronteras:</strong> El niño siente que no tiene un espacio privado (ni físico ni mental). Siente que el adulto "lee su mente" o "invade su cuerpo" sin permiso.</li>
+                        <li><strong>La asociación Control = Destrucción:</strong> El sujeto aprende que ceder el control o confiar en alguien significa someterse a la humillación absoluta y la aniquilación de su voluntad.</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-lg mt-4 border-l-4 border-purple-500">
+                        <p class="text-sm"><strong>Resultado en la adultez:</strong> El paranoide lee cualquier intento de acercamiento, sugerencia o ayuda externa como una <em>intrusión anal encubierta</em>. Necesita tener el control absoluto del entorno para asegurar que nadie vuelva a someterlo o avergonzarlo.</p>
+                    </div>
+                `
+            },
+            lacan_desarrollo: {
+                title: "Falla Simbólica en el Estadio del Espejo",
+                icon: "fa-user-circle",
+                color: "text-red-600",
+                bg: "bg-red-100",
+                content: `
+                    <p>Para Lacan, el desarrollo de la paranoia no se debe solo a una etapa, sino a una falla estructural en la forma en que el sujeto ingresa al lenguaje y a la sociedad.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">Atrapados en lo Imaginario:</h4>
+                    <ul class="list-disc pl-5 space-y-3 mt-3">
+                        <li><strong>El Espejismo de la Completud:</strong> Cuando el bebé (fragmentado) se ve en el espejo, se fascina con su imagen completa. Pero esta imagen es una ilusión, una "envoltura".</li>
+                        <li><strong>La Falla del Tercero (La Ley):</strong> En un desarrollo neurótico normal, existe un "tercero" (históricamente llamado el Nombre-del-Padre o la Ley Simbólica) que separa al niño de la madre y media la relación con los demás. "No puedes serlo todo, no puedes tenerlo todo, hay reglas".</li>
+                        <li><strong>El Otro Invasivo (Goce):</strong> En la paranoia, esta mediación falla. El sujeto queda a merced del "Goce del Otro". Siente que el Gran Otro (la sociedad, Dios, el sistema) no tiene límites, lo observa constantemente y tiene oscuras intenciones de devorarlo.</li>
+                    </ul>
+                    <div class="bg-slate-100 p-4 rounded-lg mt-4 border-l-4 border-red-500">
+                        <p class="text-sm"><strong>Resultado en la adultez:</strong> Al faltar la distancia simbólica (el pacto del lenguaje), la persona vive en una inmediatez aterradora. Las palabras de los demás no son símbolos interpretables, son cosas reales que lo golpean directamente. Por eso busca descifrar el "código" oculto incesantemente.</p>
+                    </div>
+                `
+            }
+        };
+
+        // Nuevos datos profundos para los Síntomas Clínicos
+        const symptomData = {
+            hipervigilancia: {
+                title: "Hipervigilancia: El Escaneo Perpetuo",
+                icon: "fa-eye",
+                color: "text-blue-600",
+                bg: "bg-blue-100",
+                content: `
+                    <p>La hipervigilancia no es un simple estado de alerta; es un <strong>agotador trabajo yoico</strong> destinado a prevenir que el "Otro" los tome por sorpresa. Desde el psicoanálisis, el sujeto proyecta su propia hostilidad reprimida en el entorno, por lo que experimenta el mundo como un lugar objetivamente peligroso y minado.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">Dinámica Clínica:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mt-3">
+                        <li><strong>La atención selectiva:</strong> Ignoran la información neutral o positiva y enfocan toda su energía psíquica en detectar micro-señales (un tono de voz, una mirada, un retraso de 5 minutos) que validen su teoría persecutoria.</li>
+                        <li><strong>La profecía autocumplida:</strong> Su actitud tensa e interrogadora suele incomodar a los demás, provocando que la gente se aleje o reaccione a la defensiva, lo cual el paranoide interpreta como la "prueba" de que algo ocultaban.</li>
+                    </ul>
+                    <div class="bg-blue-50 p-5 rounded-xl border border-blue-200 mt-5">
+                        <h4 class="font-bold text-blue-800 mb-1"><i class="fas fa-user-md mr-2"></i>Ejemplo Clínico</h4>
+                        <p class="text-sm text-slate-700 italic">"Un hombre asiste a una reunión de trabajo. Mientras su jefe expone los resultados del mes, él no presta atención a los datos, sino que observa fijamente cómo dos de sus compañeros cruzan miradas por un segundo. Su hipervigilancia traduce ese acto banal inmediatamente: <strong>'Se miraron justo cuando el jefe habló de ventas bajas. Se están poniendo de acuerdo para echararme la culpa a mí. Tengo que atacarlos antes de que hablen.'</strong>"</p>
+                    </div>
+                `
+            },
+            megalomania: {
+                title: "Megalomanía: El Escudo contra la Insignificancia",
+                icon: "fa-crown",
+                color: "text-purple-600",
+                bg: "bg-purple-100",
+                content: `
+                    <p>El delirio de grandeza o megalomanía es, paradójicamente, una defensa desesperada contra un terror profundo a la humillación, la insignificancia y la fragmentación. Es la "cara B" de la paranoia.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">Dinámica Clínica:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mt-3">
+                        <li><strong>La lógica de la importancia:</strong> El Yo razona: <em>"Si instituciones poderosas, mis vecinos o el gobierno dedican tiempo, recursos y energía en espiarme y conspirar en mi contra, entonces yo debo ser alguien excepcionalmente brillante, peligroso o portador de una gran verdad."</em></li>
+                        <li><strong>Rechazo de la ayuda:</strong> Consideran a los médicos, terapeutas o amigos como inferiores intelectualmente o, peor aún, como agentes enviados para "silenciarlos" debido a su grandeza.</li>
+                    </ul>
+                    <div class="bg-purple-50 p-5 rounded-xl border border-purple-200 mt-5">
+                        <h4 class="font-bold text-purple-800 mb-1"><i class="fas fa-user-md mr-2"></i>Ejemplo Clínico</h4>
+                        <p class="text-sm text-slate-700 italic">"Una paciente tiene problemas con su conexión a internet porque su módem es muy viejo. En lugar de llamar al técnico, asume con total seriedad: <strong>'El gobierno está limitando mi ancho de banda. Saben que mis publicaciones en Facebook sobre política son demasiado reveladoras y están intentando censurar mi capacidad de despertar a las masas. Me tienen miedo.'</strong>"</p>
+                    </div>
+                `
+            },
+            rigidez: {
+                title: "Rigidez Afectiva: El Pánico a la Sorpresa",
+                icon: "fa-icicles",
+                color: "text-slate-700",
+                bg: "bg-slate-200",
+                content: `
+                    <p>Las personas con personalidad paranoide suelen ser descritas como frías, hiper-racionales, litigantes y carentes de sentido del humor. Para ellos, el mundo emocional es caótico y peligroso.</p>
+                    <h4 class="font-bold text-slate-900 mt-4 border-b border-slate-200 pb-2">Dinámica Clínica:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mt-3">
+                        <li><strong>La fobia al humor:</strong> El humor requiere relajar las defensas, aceptar el "doble sentido" de las palabras y dejarse sorprender. El paranoide no tolera la sorpresa, ni el doble sentido (para él, el lenguaje tiene un significado único y siempre es un ataque encubierto).</li>
+                        <li><strong>Miedo a la ternura:</strong> Mostrar afecto, ternura o vulnerabilidad es sinónimo de darle al "Otro" el manual de instrucciones para destruirlo. Por ello, transforman la tristeza o el miedo en enojo moral (Formación Reactiva).</li>
+                    </ul>
+                    <div class="bg-slate-100 p-5 rounded-xl border border-slate-300 mt-5">
+                        <h4 class="font-bold text-slate-800 mb-1"><i class="fas fa-user-md mr-2"></i>Ejemplo Clínico</h4>
+                        <p class="text-sm text-slate-700 italic">"Un amigo bromea amistosamente en una cena diciéndole: 'Vaya, por fin llegas temprano a algo, milagro'. En lugar de reírse o seguir la broma, el paranoide se tensa visiblemente, lo mira con frialdad analítica y responde agresivamente: <strong>'¿Qué intentas decir exactamente frente a todos? ¿Quién te ha estado contando historias sobre mis horarios? No voy a permitir que intentes socavar mi reputación profesional con tus indirectas.'</strong>"</p>
+                    </div>
+                `
+            }
+        };
+
+        // Funciones para manejar los modales (reutilizable)
+        function openModalWithData(data) {
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalIcon').className = `w-10 h-10 rounded-full flex items-center justify-center text-lg ${data.bg} ${data.color}`;
+            document.getElementById('modalIcon').innerHTML = `<i class="fas ${data.icon}"></i>`;
+            document.getElementById('modalBody').innerHTML = data.content;
+
+            const modal = document.getElementById('authorModal');
+            const content = document.getElementById('authorModalContent');
+            
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+            content.classList.remove('scale-95');
+        }
+
+        function openAuthorModal(authorId, event) {
+            if (event) event.stopPropagation(); 
+            openModalWithData(authorData[authorId]);
+        }
+
+        // Nueva función para abrir los modales de mecanismos de defensa
+        function openDefenseModal(defenseId) {
+            openModalWithData(defenseData[defenseId]);
+        }
+
+        // Nueva función para abrir los modales de origen del desarrollo
+        function openDevelopmentModal(devId) {
+            openModalWithData(developmentData[devId]);
+        }
+
+        // Nueva función para abrir los modales de síntomas
+        function openSymptomModal(symptomId) {
+            openModalWithData(symptomData[symptomId]);
+        }
+
+        function closeAuthorModal() {
+            const modal = document.getElementById('authorModal');
+            const content = document.getElementById('authorModalContent');
+            
+            // Iniciar transición de cierre
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            
+            // Ocultar después de la transición
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Cerrar modal con la tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeAuthorModal();
+            }
+        });
+
+        // Funcionalidad para revelar secciones al hacer scroll (opcional para dar más dinamismo)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
